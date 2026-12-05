@@ -629,4 +629,50 @@
           modalDescription.appendChild(cta);
         }
 
-        const amenities = (card.dataset.amenities || '').split('|').f
+        const amenities = (card.dataset.amenities || '').split('|').filter(Boolean);
+        appendModalSection('📍 Services available nearby', amenities, 'modal-amenities-grid');
+
+        modal.hidden = false;
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('modal-open');
+      }
+
+      function closeModal() {
+        modal.hidden = true;
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('modal-open');
+      }
+
+      modalPrev.addEventListener('click', () => {
+        if (!modalImages.length) return;
+        modalImageIndex = (modalImageIndex - 1 + modalImages.length) % modalImages.length;
+        renderModalImage();
+      });
+
+      modalNext.addEventListener('click', () => {
+        if (!modalImages.length) return;
+        modalImageIndex = (modalImageIndex + 1) % modalImages.length;
+        renderModalImage();
+      });
+
+      cards.forEach((card) => {
+        card.addEventListener('click', () => openModal(card));
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openModal(card);
+          }
+        });
+      });
+
+      modalClose.addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !modal.hidden) closeModal();
+      });
+    })();
+  </script>
+</body>
+</html>
